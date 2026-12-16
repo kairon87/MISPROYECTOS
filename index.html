@@ -769,7 +769,7 @@
   <script src="script.js"></script>
 
 <script>
-/* Medición de conversiones: no se envían nombres, emails ni datos personales a GA4. */
+/* Medición de interacciones de contacto. No se envían datos personales a GA4. */
 (function () {
   function track(name, params) {
     if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
@@ -779,7 +779,7 @@
     if (!link) return;
     const href = link.getAttribute('href') || '';
     if (href.startsWith('https://wa.me/')) {
-      track('contact_click', {method: 'whatsapp', link_url: href, page_location: location.pathname});
+      track('contact_click', {method: 'whatsapp', page_location: location.pathname});
     } else if (href.startsWith('mailto:')) {
       track('contact_click', {method: 'email', page_location: location.pathname});
     } else if (href === '#contacto' || href === '#contactoForm' || href === '/#contactoForm') {
@@ -790,7 +790,7 @@
   if (form) form.addEventListener('submit', function () {
     const service = form.querySelector('[name="servicio"]');
     const country = form.querySelector('[name="pais"]');
-    track('generate_lead', {form_id: 'contactoForm', service: service ? service.value : undefined, country: country ? country.value : undefined, page_location: location.pathname});
+    track('form_submit', {form_id: 'contactoForm', service: service ? service.value : undefined, country: country ? country.value : undefined, page_location: location.pathname});
   });
 })();
 </script>
