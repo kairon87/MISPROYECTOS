@@ -152,5 +152,26 @@
   </main>
   <footer class="thesis-footer"><span>SPSS Asesores · Consultoría estadística · Servicio internacional</span><span><a href="/">Inicio</a> · <a href="/analisis-spss/">SPSS</a> · <a href="/data-science/">Data Science</a> · <a href="/#contacto">Contacto</a></span></footer>
 </div>
+
+<script>
+/* Medición de interacciones de contacto. No se envían datos personales a GA4. */
+(function () {
+  function track(name, params) { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); }
+  document.addEventListener('click', function (event) {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (href.startsWith('https://wa.me/')) track('contact_click', {method: 'whatsapp', page_location: location.pathname});
+    else if (href.startsWith('mailto:')) track('contact_click', {method: 'email', page_location: location.pathname});
+    else if (href.includes('#contacto')) track('cta_click', {cta_destination: 'contact', page_location: location.pathname});
+  });
+  const form = document.getElementById('contactoForm');
+  if (form) form.addEventListener('submit', function () {
+    const service = form.querySelector('[name="servicio"]');
+    const country = form.querySelector('[name="pais"]');
+    track('form_submit', {form_id: 'contactoForm', service: service ? service.value : undefined, country: country ? country.value : undefined, page_location: location.pathname});
+  });
+})();
+</script>
 </body>
 </html>
